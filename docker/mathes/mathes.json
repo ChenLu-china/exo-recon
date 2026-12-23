@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "paths": {
+    "workspace": "/runtime",
+    "models": "/models",
+    "blender": "/opt/blender/blender",
+    "vision_python": "/usr/local/bin/python"
+  },
+  "providers": {
+    "main_llm": {
+      "type": "openai_responses",
+      "base_url": "${MATHES_LLM_URL}",
+      "api_key_env": "MATHES_LLM_KEY",
+      "model": "gpt-6.1-sol",
+      "models": {"taxonomy": "gpt-6.1-sol"}
+    },
+    "image_gen": {
+      "type": "openai_image",
+      "base_url": "http://qwen:8000/v1",
+      "model": "qwen-image+edit-2509",
+      "api_key_env": "MATHES_GEN_KEY",
+      "image_slots": 1
+    },
+    "local_mesh": {
+      "type": "trellis",
+      "backend": "cpp"
+    }
+  },
+  "modules": {
+    "perception": {
+      "llm": "main_llm",
+      "geometry": "moge2",
+      "segmentation": "sam2",
+      "detector": "vlm_detect"
+    },
+    "creator": {
+      "llm": "main_llm",
+      "image": "image_gen",
+      "mesh": "local_mesh",
+      "mesh_fallback": null,
+      "fine_grained": {
+        "enabled": false,
+        "max_assets": 5,
+        "deadline_seconds": 240,
+        "repair_review": true,
+        "cache": true
+      }
+    },
+    "verifier": {
+      "llm": "main_llm",
+      "visual_overview": true
+    },
+    "advisor": {
+      "embedding": false
+    }
+  },
+  "concurrency": {
+    "image": 1,
+    "mesh": 1,
+    "creator_llm": null,
+    "perception_llm": null,
+    "verifier_llm": null,
+    "local_blender": 1,
+    "local_gpu": 1,
+    "verifier_mesh_workers": 4,
+    "cache_judges": 8,
+    "decomposition_assets": 5,
+    "decomposition_llm": 4
+  },
+  "local_models": {
+    "install": [
+      "moge2",
+      "sam2",
+      "trellis_cpp"
+    ]
+  }
+}

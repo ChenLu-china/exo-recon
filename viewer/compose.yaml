@@ -1,0 +1,11 @@
+services:
+  viewer:
+    image: python:3.10-slim-bookworm
+    command: python -m http.server 3000 --directory /site
+    volumes:
+      - ./dist:/site:ro
+    ports:
+      - "127.0.0.1:${VIEWER_PORT:-3000}:3000"
+    user: "65534:65534"
+    read_only: true
+    restart: unless-stopped

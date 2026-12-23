@@ -1,0 +1,36 @@
+services:
+  mathes:
+    image: syna-exo-recon:mathes
+    user: "${HOST_UID}:${HOST_GID}"
+    init: true
+    shm_size: 2gb
+    environment:
+      HOME: /tmp
+      CUDA_CACHE_PATH: /cuda-cache
+      MATHES_CONFIG: /config/mathes.json
+      MATHES_LLM_URL: https://api.modelgo.ai/v1
+      MATHES_LLM_KEY: ${MODELGO_API_KEY:-}
+      MATHES_GEN_KEY: ${QWEN_LOCAL_KEY:-}
+      HTTPS_PROXY:
+      NO_PROXY:
+      HF_HUB_OFFLINE: "1"
+      OMP_NUM_THREADS: "4"
+    volumes:
+      - ./mathes.json:/config/mathes.json:ro
+      - ./modelgo_smoke.py:/opt/modelgo_smoke.py:ro
+      - ./smoke.py:/opt/smoke.py:ro
+      - ./trellis_smoke.py:/opt/trellis_smoke.py:ro
+      - ../../weights/mathes/trellis_cpp:/models/trellis_cpp:ro
+      - ../../weights/mathes/weights:/models/weights:ro
+      - ../../deps/MoGe:/models/third_party/MoGe:ro
+      - ../../deps/sam2:/models/third_party/sam2:ro
+      - ../../data/prepared:/inputs:ro
+      - ../../runs/mathes/runtime:/runtime
+      - ../../.cache/mathes/cuda-cache:/cuda-cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${GPU_ID:-0}"]
+              capabilities: [gpu]

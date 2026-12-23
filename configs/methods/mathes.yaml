@@ -1,0 +1,4 @@
+repository: deps/mathes
+agent: codex
+input_views: 1
+use_calibration: false

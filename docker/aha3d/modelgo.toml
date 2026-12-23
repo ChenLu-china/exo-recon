@@ -1,0 +1,11 @@
+model_provider = "modelgo"
+model_reasoning_effort = "low"
+[model_providers.modelgo]
+name = "ModelGo"
+base_url = "https://api.modelgo.ai/v1"
+env_key = "MODELGO_API_KEY"
+wire_api = "responses"
+request_max_retries = 0
+stream_max_retries = 0
+[shell_environment_policy]
+exclude = ["MODELGO_API_KEY"]

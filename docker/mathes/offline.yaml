@@ -1,0 +1,9 @@
+services:
+  mathes:
+    network_mode: none
+    environment:
+      MATHES_LLM_URL: http://127.0.0.1:1
+      MATHES_LLM_KEY: ""
+      MATHES_GEN_KEY: ""
+      HTTPS_PROXY: ""
+      NO_PROXY: ""

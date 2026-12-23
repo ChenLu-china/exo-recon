@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoPro 工作间 · AHA-3D 双轮重建</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171b;color:#edf5f4;font:15px/1.5 system-ui,sans-serif}
+main{width:min(94%,1600px);margin:3vh auto}header,nav,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,footer{justify-content:space-between}small{color:#86daca;letter-spacing:2px;font:13px monospace}
+h1{font-size:clamp(22px,3vw,34px);margin:6px 0 12px}button,a{font:inherit;color:inherit;cursor:pointer;border:1px solid #39474e;background:#212d33;padding:8px 14px;border-radius:8px;text-decoration:none}
+button:hover,a:hover{border-color:#83d7c5}button[aria-pressed=true]{background:#93e5d1;color:#102c2a;border-color:transparent}
+nav{margin:8px 0 14px}section{position:relative;border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#36444d,#192329);overflow:hidden}
+canvas{width:100%;height:clamp(360px,65vh,930px);display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+footer,p{color:#b1c4cb}footer{margin-top:14px}footer a{color:#dcf0ee}#status{position:absolute;top:45%;width:100%;text-align:center;pointer-events:none}
+#counter{position:absolute;left:16px;top:14px;background:#10171bdd;border-radius:6px;padding:5px 10px;pointer-events:none}
+#photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}figure{margin:0;overflow:hidden}figcaption{padding:12px;color:#a4eadb}figure img{width:300%;display:block;margin-top:-5.72916667%}figure div{overflow:hidden}figure:nth-child(2) img{margin-left:-100%}figure:nth-child(3) img{margin-left:-200%}
+[hidden]{display:none!important}
+@media(max-width:850px){#photos{grid-template-columns:1fr}button,a{padding:7px 10px;font-size:14px}small{font-size:11px}canvas{height:53vh}}
+</style>
+<main>
+<header><div><small>SYNA EXO RECON　 /　 AHA-3D　 /　 DUAL 001</small><h1>GoPro 工作间 · 双轮重建</h1></div>
+<div class="row"><button id="orbit">旋转查看 3D</button><button id="compare">六机位对比</button></div></header>
+<nav id="rounds"><button>第一轮</button><button>第二轮</button><button id="reset">复位视角</button></nav>
+<nav id="cameras" hidden></nav>
+<section id="model"><canvas></canvas><div id="counter"></div><div id="status" role="status"></div></section>
+<section id="photos" hidden></section>
+<footer><span id="note"></span><div class="row"><a id="download" download>下载 GLB</a><a id="full" target="_blank" hidden>查看高清大图 ↗</a><a href="GoPro-3D.html" download>下载离线网页</a><a href="../">早期模块实验</a></div></footer>
+</main><script type="module" src="./app.js"></script></html>

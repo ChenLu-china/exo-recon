@@ -1,0 +1,17 @@
+.venv/
+.cache/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env*
+/data/
+/weights
+/runs
+/deps/
+/sandbox/
+build/
+dist/
+
+/viewer/public/
+node_modules/

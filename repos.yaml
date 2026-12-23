@@ -1,0 +1,34 @@
+repositories:
+  deps/mathes:
+    type: git
+    url: https://github.com/adamcwan/mathes.git
+    version: main
+  deps/MoGe:
+    type: git
+    url: https://github.com/microsoft/MoGe.git
+    version: main
+  deps/sam2:
+    type: git
+    url: https://github.com/facebookresearch/sam2.git
+    version: main
+  deps/utils3d:
+    type: git
+    url: https://github.com/EasternJournalist/utils3d.git
+    version: main
+  deps/ml-flito:
+    type: git
+    url: https://github.com/apple-aiml-research/ml-flito.git
+    version: main
+  # 自有代码与 Skills 为 Apache-2.0。本次仅检出源码，未引入模型权重。
+  deps/aha-3d:
+    type: git
+    url: https://github.com/KevinXu02/aha-3d.git
+    version: "1.1"
+  deps/Pi3:
+    type: git
+    url: https://github.com/yyfz/Pi3.git
+    version: main
+  deps/sam3:
+    type: git
+    url: https://github.com/facebookresearch/sam3.git
+    version: main

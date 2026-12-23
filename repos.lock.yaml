@@ -1,0 +1,33 @@
+repositories:
+  deps/mathes:
+    type: git
+    url: https://github.com/adamcwan/mathes.git
+    version: 9aa7c23bbcd73d5ae2a0275d06a670c9ad18c06d
+  deps/MoGe:
+    type: git
+    url: https://github.com/microsoft/MoGe.git
+    version: 7ff472ddecc2f05fa2efc5396337b3e0de5f7247
+  deps/sam2:
+    type: git
+    url: https://github.com/facebookresearch/sam2.git
+    version: 2b90b9f5ceec907a1c18123530e92e794ad901a4
+  deps/utils3d:
+    type: git
+    url: https://github.com/EasternJournalist/utils3d.git
+    version: 3fab839f0be9931dac7c8488eb0e1600c236e183
+  deps/ml-flito:
+    type: git
+    url: https://github.com/apple-aiml-research/ml-flito.git
+    version: 8eb704e8fc34c09b86e939cfe105ced95a1cb78c
+  deps/aha-3d:
+    type: git
+    url: https://github.com/KevinXu02/aha-3d.git
+    version: 5b42a1e8c88b4256055da00b1c44d1dc8fff63d2
+  deps/Pi3:
+    type: git
+    url: https://github.com/yyfz/Pi3.git
+    version: a65e87ee9fb84ee4fd7a15ff8d8a26d16119da99
+  deps/sam3:
+    type: git
+    url: https://github.com/facebookresearch/sam3.git
+    version: 8a0d491a3db545df8ef4a72893a01dbb5de8a33d

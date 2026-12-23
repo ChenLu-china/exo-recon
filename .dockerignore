@@ -1,0 +1,5 @@
+**
+!pyproject.toml
+!syna_exo_recon/
+!syna_exo_recon/**/*.py
+**/__pycache__/

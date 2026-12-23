@@ -1,0 +1,8 @@
+method: mathes
+dataset: synthetic
+scene: demo
+views: [cam0]
+prompt: single_view.md
+runtime:
+  environment: mathes
+  gpu_ids: [0]

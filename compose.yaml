@@ -1,0 +1,13 @@
+services:
+  hub:
+    image: syna-exo-recon:dev
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    working_dir: /workspace
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      HOME: /tmp
+    init: true
+    volumes:
+      - .:/workspace
